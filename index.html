@@ -1458,7 +1458,7 @@ function costRates() {
   // (DIAM in, DIAM mm, 4140, 4340, INOX, DURALUMINIO, BRONCE, TEFLON) y los datos en rows[1..].
   const matRows = (cfg.material && cfg.material.rows) || [];
   const tipos = (matRows[0] || []).slice(2).map(cv_);         // nombres de material
-  const dnorm = s => { const n = parseFloat(String(s == null ? '' : s).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? '' : String(Math.round(n * 100) / 100); };
+  const dnorm = s => { const n = parseFloat(numFromDisplay(s)); return isNaN(n) ? '' : String(Math.round(n * 100) / 100); };
   const mat = {};
   const diametros = [];
   matRows.slice(1).forEach(r => {
